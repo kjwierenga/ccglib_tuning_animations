@@ -6,64 +6,7 @@
   <title>ccglib GEMM tuning</title>
   <meta name="description" content="Animations of the ccglib GEMM kernel tuning results on an NVIDIA RTX A4000.">
   <meta name="robots" content="noindex">
-  <style>
-    :root {
-      --bg: #0f1419;
-      --surface: #161c23;
-      --text: #e6e6e6;
-      --muted: #8b929c;
-      --accent: #ffd166;
-      --border: #262d36;
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 16px 64px;
-    }
-    header { margin-bottom: 40px; }
-    h1 {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      line-height: 1.2;
-      margin: 0 0 12px;
-    }
-    header p { color: var(--muted); margin: 0; max-width: 65ch; }
-    code {
-      font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      color: var(--accent);
-    }
-    section { margin-bottom: 56px; }
-    .num {
-      color: var(--accent);
-      font: 600 0.8rem ui-monospace, Menlo, Consolas, monospace;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    h2 { font-size: 1.3rem; margin: 4px 0 8px; }
-    section p { margin: 0 0 16px; max-width: 70ch; }
-    video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    footer {
-      color: var(--muted);
-      font-size: 0.875rem;
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-    }
-    a { color: var(--accent); }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
@@ -136,6 +79,7 @@
   <footer>
     Made with <a href="https://www.manim.community/">Manim</a> from the tuning
     cache in <a href="https://github.com/nlesc-wisdom/ccglib_tuning">ccglib_tuning</a>.
+    See <a href="making-of.html">how these animations were made</a>.
   </footer>
 </main>
 </body>

@@ -80,7 +80,7 @@ For each scene, the script does these steps:
 2. It copies the video to `site/videos/`. It moves the index of the MP4 file to the start of the file (`+faststart`). Thus, a browser can start to play the video before it downloads all of the file.
 3. It takes a frame near the end of the video and saves it as a poster image. The browser shows this image before the video plays.
 
-The page `site/index.html` shows the four videos in sequence, with a short description for each video.
+The page `site/index.html` shows the four videos in sequence, with a short description for each video. It has a link to a second page, `site/making-of.html`. At the end, `render.sh` runs `build_site.py`, which makes this second page from `MAKING_OF.md`. Git does not track `site/making-of.html`, because `build_site.py` makes it again each time. Both pages use the same stylesheet, `site/style.css`.
 
 To see the website on your computer, do these steps:
 
@@ -129,40 +129,4 @@ To use a newer version of `netlify-cli`, change the version in `package.json`. T
 
 ## How the animations were made
 
-We made the animations with [Claude Code](https://claude.com/claude-code) (version 2.1.332, model Claude Sonnet 5.5) on 27 and 28 November 2026. Claude Code wrote the Manim code. It also rendered the scenes and examined frames to find layout problems. A person gave the prompts and examined the videos.
-
-Claude Code worked in the `ccglib_tuning` repository. It examined the code and the tuning data in that repository. The animations are based on this code and data.
-
-These are the prompts, in sequence. The text is the same as the original text.
-
-1. Examine the data:
-
-   > check whats in the parquet file
-
-2. Ask for the animation:
-
-   > create a 3b1b animation showing the tuning parameter space, grill-me if you need  more info to create a good animation
-
-   Claude Code then asked four questions. The first question was about the story of the animation. It gave four options: "Search-space journey", "Kernel anatomy", "Performance landscape" and "Energy vs speed tradeoff". The answer was:
-
-   > create all 4 of these animations
-
-   There was no answer to the other three questions (the data, the length of the video and the Manim dependency). Thus, Claude Code used its recommended options: one problem size, short 1080p videos, and `uv run --with manim`. One scene (`Landscape`) also shows a sweep over K.
-
-3. Make the videos slower:
-
-   > nice videos, but they look a little fast and therefor harder to follow, is this the recommended speed?
-
-   > what do you recommend?
-
-   Claude Code recommended two changes. The first change was one speed factor (`PACE` in `common.py`) for all the scenes. The second change was longer pauses after each new idea, so that the viewer has time to read the text. The answer was:
-
-   > yes do both 1 and 2
-
-4. Correct the layout:
-
-   > on slide 3 of the first scene the tflop scale (0-66) overlaps with the text (only 461...), move all text blocks in the right column further to the right and a bit down to ensure it doesn't overlap with scale
-
-   > In scene 3 at the end the M_PER_BLOCK axis is sometime not obscured when it should, fix that. Also the M_PER_BLOCK text is obscured, move it to the left a bit.
-
-After these prompts, other sessions added `render.sh`, the website in `site/`, `pyproject.toml` and this README. These changes did not change the animations.
+The file [`MAKING_OF.md`](MAKING_OF.md) explains how the animations were made. It shows the prompts that we gave to Claude Code. The website has the same text on a separate page (`making-of.html`). The script `build_site.py` makes this page from `MAKING_OF.md`. Thus, if you change the text, change only `MAKING_OF.md`.
