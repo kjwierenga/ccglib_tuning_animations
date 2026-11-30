@@ -1,0 +1,4 @@
+media/
+site/videos/
+.venv/
+__pycache__/
