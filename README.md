@@ -115,3 +115,18 @@ Each deploy replaces the old commit on `gh-pages`. Thus, old videos do not stay 
 ## How the animations were made
 
 The file [`MAKING_OF.md`](MAKING_OF.md) explains how the animations were made. It shows the prompts that we gave to Claude Code. The website has the same text on a separate page (`making-of.html`). The script `build_site.py` makes this page from `MAKING_OF.md`. Thus, if you change the text, change only `MAKING_OF.md`.
+
+## License
+
+Copyright 2026 Netherlands eScience Center.
+
+- The code is licensed under the [Apache License 2.0](LICENSE). The code is the Python files, the shell scripts and the files in `site/`.
+- The videos and the text are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The text is `README.md` and `MAKING_OF.md`. You can use the videos, for example in a presentation or a paper, if you give credit to the Netherlands eScience Center.
+
+## Cite this work
+
+To cite this work, use the data in [`CITATION.cff`](CITATION.cff). On GitHub, the "Cite this repository" button gives this data in APA and BibTeX format.
+
+## Use of AI
+
+We made most of this work with Claude Code. The file [`aidecl.yaml`](aidecl.yaml) declares how we used AI, in the [AI Declaration format](https://ai-declaration.github.io/). The file [`MAKING_OF.md`](MAKING_OF.md) shows the prompts that made the animations.

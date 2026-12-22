@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use these animations or this software, please cite it as below.
+type: software
+title: ccglib_tuning_animations
+abstract: >-
+  Manim animations of the auto-tuning results for the complex half-precision
+  tensor-core GEMM kernel of ccglib on an NVIDIA RTX A4000 GPU, with scripts
+  to render them and publish them as a website.
+authors:
+  - given-names: Klaas Jan
+    family-names: Wierenga
+    affiliation: Netherlands eScience Center
+version: 0.1.0
+date-released: "2026-12-22"
+repository-code: https://github.com/kjwierenga/ccglib_tuning_animations
+url: https://kjwierenga.github.io/ccglib_tuning_animations/
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - ccglib
+  - GEMM
+  - auto-tuning
+  - tensor cores
+  - GPU
+  - Manim
+  - animation
