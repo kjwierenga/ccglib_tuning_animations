@@ -20,7 +20,6 @@ The file `common.py` has the shared code. It loads the data, sets the colours an
 - [uv](https://docs.astral.sh/uv/).
 - `ffmpeg`. The script `render.sh` uses it.
 - A clone of the [`ccglib_tuning`](https://github.com/nlesc-wisdom/ccglib_tuning) repository. It has the tuning data (see [The data](#the-data)).
-- [Node.js](https://nodejs.org/), with `npm`. You need it only to publish the website. Most installations of Node.js include `npm`.
 
 You do not need LaTeX. All the text in the scenes is plain text.
 
@@ -95,39 +94,23 @@ Then open http://localhost:8000 in a browser.
 
 ## Publish the website
 
-The directory `site/` is a static website. You can put it on any static web host, for example Netlify, Cloudflare Pages or GitHub Pages.
+The website is on GitHub Pages: https://kjwierenga.github.io/ccglib_tuning_animations/
 
-The page has the tag `noindex`. Thus, search engines do not show the page. But anyone who has the URL can see the page. If the videos must stay private, use a host that has password protection or access control.
+The page has the tag `noindex`. Thus, search engines do not show the page. But anyone who has the URL can see the page.
 
-Git does not track `media/` and `site/videos/`. Thus, a host that builds the website from this repository does not get the videos. Upload the `site/` directory from your computer instead.
+Git does not track `media/` and `site/videos/` on the `main` branch. Thus, GitHub cannot build the website from `main`. The script `deploy.sh` uploads the website from your computer instead:
 
-### Publish on Netlify
+1. Make the website with `./render.sh` (see [Make the website](#make-the-website)).
 
-This repository uses the Netlify command-line tool (`netlify-cli`) to upload the website. The file `package.json` sets the version of the tool. The file `package-lock.json` keeps the exact version and a checksum of each package. Thus, each installation gets the same files.
-
-1. Install the tool. Use `npm ci`, not `npm install`. The command `npm ci` installs only the versions in `package-lock.json`:
+2. Upload the website:
 
    ```
-   npm ci
+   ./deploy.sh
    ```
 
-2. Log in to Netlify. Do this step one time on each computer. The command opens a browser window. Give the tool access to your Netlify account:
+The script puts the contents of `site/` in one commit on the `gh-pages` branch. Then it force-pushes this branch to GitHub. GitHub Pages serves the `gh-pages` branch. After a push, GitHub needs approximately one minute to update the website.
 
-   ```
-   npm run login
-   ```
-
-3. Make the website with `./render.sh` (see [Make the website](#make-the-website)).
-
-4. Upload the website:
-
-   ```
-   npm run deploy
-   ```
-
-   The first time, the tool asks for a Netlify project. Select an existing project, or make a new project. The tool keeps this link in the `.netlify/` directory. Git does not track this directory.
-
-To use a newer version of `netlify-cli`, change the version in `package.json`. Then run `npm install` and commit the two files.
+Each deploy replaces the old commit on `gh-pages`. Thus, old videos do not stay in the history of the repository. Do not make changes on the `gh-pages` branch, because the next deploy removes them.
 
 ## How the animations were made
 

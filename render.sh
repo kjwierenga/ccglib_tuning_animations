@@ -7,8 +7,7 @@
 # Packaging remuxes each MP4 with +faststart (so browsers can start playback
 # before the whole file has downloaded) and extracts a poster frame. It also
 # makes site/making-of.html from MAKING_OF.md (see build_site.py).
-# Deploy the result with, for example:
-#   npx wrangler pages deploy site --project-name ccglib-tuning-animations
+# Publish the result with ./deploy.sh.
 set -euo pipefail
 
 cd "$(dirname "$0")"

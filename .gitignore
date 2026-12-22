@@ -2,8 +2,4 @@ media/
 site/videos/
 .venv/
 __pycache__/
-
-# Local Netlify folder
-.netlify
-node_modules/
 site/making-of.html
