@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ccglib GEMM tuning</title>
+  <meta name="description" content="Animations of the ccglib GEMM kernel tuning results on an NVIDIA RTX A4000.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tuning the ccglib GEMM kernel</h1>
+    <p>
+      Results of auto-tuning the complex half-precision tensor-core GEMM of
+      <code>ccglib</code> on an NVIDIA RTX A4000. Unless noted otherwise, the
+      problem size is batch&nbsp;1024, M&nbsp;=&nbsp;256, N&nbsp;=&nbsp;256,
+      K&nbsp;=&nbsp;2048.
+    </p>
+  </header>
+
+  <section>
+    <div class="num">Part 1</div>
+    <h2>The search space</h2>
+    <p>
+      Seven tuning parameters span the grid of candidate kernels. The grid is
+      built up one parameter at a time. Then every point is coloured by the best
+      TFLOPS it reached, and the winning configuration is revealed.
+    </p>
+    <video controls preload="metadata" playsinline poster="videos/SearchSpace.jpg">
+      <source src="videos/SearchSpace.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section>
+    <div class="num">Part 2</div>
+    <h2>What the parameters mean</h2>
+    <p>
+      C&nbsp;=&nbsp;A&nbsp;&times;&nbsp;B is cut into thread-block tiles
+      (<code>M_PER_BLOCK</code> &times; <code>N_PER_BLOCK</code>). Each block is
+      split across warps (<code>block_size_y</code> &times;
+      <code>block_size_z</code>), each owning <code>M_PER_WARP</code> &times;
+      <code>N_PER_WARP</code>. Warps compute 16&times;16 tensor-core fragments,
+      and <code>NBUFFER</code> sets how many K-chunks are staged at once.
+    </p>
+    <video controls preload="metadata" playsinline poster="videos/KernelAnatomy.jpg">
+      <source src="videos/KernelAnatomy.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section>
+    <div class="num">Part 3</div>
+    <h2>The performance landscape</h2>
+    <p>
+      Each bar is the best TFLOPS reachable with a given block shape
+      (<code>M_PER_BLOCK</code>, <code>N_PER_BLOCK</code>), maximised over all
+      other parameters. Sweeping K shows how the best tile shape moves with the
+      problem size.
+    </p>
+    <video controls preload="metadata" playsinline poster="videos/Landscape.jpg">
+      <source src="videos/Landscape.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section>
+    <div class="num">Part 4</div>
+    <h2>Speed versus energy efficiency</h2>
+    <p>
+      Every measured configuration is a dot at (TFLOPS, TFLOPS/J). The Pareto
+      front marks the configurations that no other configuration beats on both
+      axes.
+    </p>
+    <video controls preload="metadata" playsinline poster="videos/Pareto.jpg">
+      <source src="videos/Pareto.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <footer>
+    Made with <a href="https://www.manim.community/">Manim</a> from the tuning
+    cache in <a href="https://github.com/nlesc-wisdom/ccglib_tuning">ccglib_tuning</a>.
+    See <a href="making-of.html">how these animations were made</a>.
+    <br>&copy; 2026 Netherlands eScience Center. The videos are licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
+    the <a href="https://github.com/kjwierenga/ccglib_tuning_animations">code</a> under Apache-2.0.
+  </footer>
+</main>
+</body>
+</html>

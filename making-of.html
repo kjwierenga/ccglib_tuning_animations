@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the animations were made</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav><a href="index.html">&larr; Back to the animations</a></nav>
+  <article>
+<h1>How the animations were made</h1>
+<p>We made the animations with <a href="https://claude.com/claude-code">Claude Code</a> (version 2.1.332, model Claude Sonnet 5.5) on 27 and 28 November 2026. Claude Code wrote the Manim code. It also rendered the scenes and examined frames to find layout problems. A person gave the prompts and examined the videos.</p>
+<p>Claude Code worked in the <code>ccglib_tuning</code> repository. It examined the code and the tuning data in that repository. The animations are based on this code and data.</p>
+<p>These are the prompts, in sequence. The text is the same as the original text.</p>
+<ol>
+<li>
+<p>Examine the data:</p>
+<blockquote>
+<p>check whats in the parquet file</p>
+</blockquote>
+</li>
+<li>
+<p>Ask for the animation:</p>
+<blockquote>
+<p>create a 3b1b animation showing the tuning parameter space, grill-me if you need  more info to create a good animation</p>
+</blockquote>
+<p>Claude Code then asked four questions. The first question was about the story of the animation. It gave four options: &quot;Search-space journey&quot;, &quot;Kernel anatomy&quot;, &quot;Performance landscape&quot; and &quot;Energy vs speed tradeoff&quot;. The answer was:</p>
+<blockquote>
+<p>create all 4 of these animations</p>
+</blockquote>
+<p>There was no answer to the other three questions (the data, the length of the video and the Manim dependency). Thus, Claude Code used its recommended options: one problem size, short 1080p videos, and <code>uv run --with manim</code>. One scene (<code>Landscape</code>) also shows a sweep over K.</p>
+</li>
+<li>
+<p>Make the videos slower:</p>
+<blockquote>
+<p>nice videos, but they look a little fast and therefor harder to follow, is this the recommended speed?</p>
+</blockquote>
+<blockquote>
+<p>what do you recommend?</p>
+</blockquote>
+<p>Claude Code recommended two changes. The first change was one speed factor (<code>PACE</code> in <code>common.py</code>) for all the scenes. The second change was longer pauses after each new idea, so that the viewer has time to read the text. The answer was:</p>
+<blockquote>
+<p>yes do both 1 and 2</p>
+</blockquote>
+</li>
+<li>
+<p>Correct the layout:</p>
+<blockquote>
+<p>on slide 3 of the first scene the tflop scale (0-66) overlaps with the text (only 461...), move all text blocks in the right column further to the right and a bit down to ensure it doesn't overlap with scale</p>
+</blockquote>
+<blockquote>
+<p>In scene 3 at the end the M_PER_BLOCK axis is sometime not obscured when it should, fix that. Also the M_PER_BLOCK text is obscured, move it to the left a bit.</p>
+</blockquote>
+</li>
+</ol>
+<p>After these prompts, other sessions added <code>render.sh</code>, the website in <code>site/</code>, <code>pyproject.toml</code> and the README. These changes did not change the animations.</p>
+
+  </article>
+</main>
+</body>
+</html>
