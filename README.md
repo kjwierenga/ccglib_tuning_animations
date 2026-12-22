@@ -1,5 +1,9 @@
 # ccglib_tuning_animations
 
+**Watch the animations: https://kjwierenga.github.io/ccglib_tuning_animations/**
+
+[![The last frame of the first animation: the tuning search space, with the best configuration at 66.4 TFLOPS](https://kjwierenga.github.io/ccglib_tuning_animations/videos/SearchSpace.jpg)](https://kjwierenga.github.io/ccglib_tuning_animations/)
+
 This repository has animations of the tuning results for the GEMM (matrix multiplication) kernel of `ccglib`. The animations use [Manim](https://www.manim.community/). They show the results for an NVIDIA RTX A4000 GPU.
 
 ## The animations
