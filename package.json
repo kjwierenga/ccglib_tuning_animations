@@ -1,5 +1,5 @@
 {
-  "name": "ccglib-animations",
+  "name": "ccglib-tuning-animations",
   "private": true,
   "description": "Tools to publish the ccglib tuning animations",
   "scripts": {

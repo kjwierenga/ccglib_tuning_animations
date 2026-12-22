@@ -1,4 +1,4 @@
-# ccglib_animations
+# ccglib_tuning_animations
 
 This repository has animations of the tuning results for the GEMM (matrix multiplication) kernel of `ccglib`. The animations use [Manim](https://www.manim.community/). They show the results for an NVIDIA RTX A4000 GPU.
 
@@ -19,7 +19,7 @@ The file `common.py` has the shared code. It loads the data, sets the colours an
 
 - [uv](https://docs.astral.sh/uv/).
 - `ffmpeg`. The script `render.sh` uses it.
-- The `ccglib_tuning` repository. Put it in the same parent directory as this repository.
+- A clone of the [`ccglib_tuning`](https://github.com/nlesc-wisdom/ccglib_tuning) repository. It has the tuning data (see [The data](#the-data)).
 - [Node.js](https://nodejs.org/), with `npm`. You need it only to publish the website. Most installations of Node.js include `npm`.
 
 You do not need LaTeX. All the text in the scenes is plain text.
@@ -40,11 +40,13 @@ The scenes read the tuning results from this file:
 ../ccglib_tuning/cache/nvidia_rtx_a4000_wmma_complex_gemm_opt_float16_to_float32.parquet
 ```
 
-If `ccglib_tuning` is in a different location, set the environment variable `CCGLIB_TUNING_DIR`. For example:
+This path is correct only if `ccglib_tuning` is in the same parent directory as this repository. If `ccglib_tuning` is in a different directory, set the environment variable `CCGLIB_TUNING_DIR` to that directory. For example:
 
 ```
-export CCGLIB_TUNING_DIR=~/src/ccglib_tuning
+export CCGLIB_TUNING_DIR=~/Projects/github.com/nlesc-wisdom/ccglib_tuning
 ```
+
+Set this variable before you render a scene or run `render.sh`. To keep the setting, add the line to your shell startup file (for example `~/.bashrc`).
 
 Most scenes show one problem size: batch 1024, M = 256, N = 256 and K = 2048. To change the problem size, change `PROBLEM` in `common.py`.
 

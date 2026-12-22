@@ -181,7 +181,7 @@ wheels = [
 ]
 
 [[package]]
-name = "ccglib-animations"
+name = "ccglib-tuning-animations"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

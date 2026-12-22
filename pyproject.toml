@@ -1,5 +1,5 @@
 [project]
-name = "ccglib-animations"
+name = "ccglib-tuning-animations"
 version = "0.1.0"
 description = "Manim animations of the ccglib GEMM tuning results"
 requires-python = ">=3.10"
