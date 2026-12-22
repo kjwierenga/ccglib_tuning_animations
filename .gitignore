@@ -3,3 +3,4 @@ site/videos/
 .venv/
 __pycache__/
 site/making-of.html
+.env

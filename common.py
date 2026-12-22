@@ -5,7 +5,8 @@ Run the scenes from this directory, for example:
     uv run manim -ql scene1_search_space.py SearchSpace
 
 The tuning data is read from a ccglib_tuning checkout next to this directory.
-Set CCGLIB_TUNING_DIR to use a checkout somewhere else.
+Set CCGLIB_TUNING_DIR to use a checkout somewhere else, in the environment or
+in a .env file in this directory (see .env.example). The environment wins.
 
 No LaTeX is required: every label is a plain ``Text`` mobject.
 """
@@ -15,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
+from dotenv import load_dotenv
 from manim.animation.animation import prepare_animation
 from manim import (
     DOWN,
@@ -29,12 +31,12 @@ from manim import (
     interpolate_color,
 )
 
+HERE = Path(__file__).resolve().parent
+load_dotenv(HERE / ".env")
+
 TUNING_DIR = Path(
-    os.environ.get(
-        "CCGLIB_TUNING_DIR",
-        Path(__file__).resolve().parent.parent / "ccglib_tuning",
-    )
-)
+    os.environ.get("CCGLIB_TUNING_DIR", HERE.parent / "ccglib_tuning")
+).expanduser()
 PARQUET = (
     TUNING_DIR
     / "cache"

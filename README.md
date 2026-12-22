@@ -43,13 +43,19 @@ The scenes read the tuning results from this file:
 ../ccglib_tuning/cache/nvidia_rtx_a4000_wmma_complex_gemm_opt_float16_to_float32.parquet
 ```
 
-This path is correct only if `ccglib_tuning` is in the same parent directory as this repository. If `ccglib_tuning` is in a different directory, set the environment variable `CCGLIB_TUNING_DIR` to that directory. For example:
+This path is correct only if `ccglib_tuning` is in the same parent directory as this repository. If `ccglib_tuning` is in a different directory, set `CCGLIB_TUNING_DIR` to that directory in a `.env` file:
 
 ```
-export CCGLIB_TUNING_DIR=~/Projects/github.com/nlesc-wisdom/ccglib_tuning
+cp .env.example .env
 ```
 
-Set this variable before you render a scene or run `render.sh`. To keep the setting, add the line to your shell startup file (for example `~/.bashrc`).
+Then change the value in `.env`. For example:
+
+```
+CCGLIB_TUNING_DIR=~/Projects/github.com/nlesc-wisdom/ccglib_tuning
+```
+
+The scenes read `.env` each time that they start. Git does not track `.env`, so each computer can have a different value. An environment variable with the same name has priority over the value in `.env`.
 
 Most scenes show one problem size: batch 1024, M = 256, N = 256 and K = 2048. To change the problem size, change `PROBLEM` in `common.py`.
 
